@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tour of Gazipur — বাংলাদেশের সেরা ট্যুর</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --crimson:  #8b0000;
+  --red:      #b22222;
+  --rose:     #c0392b;
+  --deep:     #1a0000;
+  --dark:     #2d0505;
+  --cream:    #fdf6f0;
+  --ivory:    #f5ede4;
+  --gold:     #d4a847;
+  --warm:     #e8c99a;
+  --muted:    rgba(253,246,240,0.55);
+  --glass:    rgba(139,0,0,0.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Hind Siliguri',sans-serif;
+  background:var(--deep);color:var(--cream);
+  overflow-x:hidden;
+}
+
+/* ── BG PATTERN ─────────────────────────────────── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(139,0,0,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(178,34,34,0.1) 0%, transparent 60%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+nav,section,.hero,.packages,.contact,footer,div[id]{position:relative;z-index:2;}
+
+/* ── NAVBAR ──────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 3.5rem;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s;
+}
+nav.scrolled{
+  background:rgba(26,0,0,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(139,0,0,0.4);
+  box-shadow:0 4px 30px rgba(0,0,0,0.5);
+}
+.nav-brand{
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;
+}
+.nav-brand img{
+  width:44px;height:44px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(212,168,71,0.5);
+  box-shadow:0 0 16px rgba(139,0,0,0.5);
+}
+.nav-brand-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:900;color:var(--cream);
+  line-height:1;
+}
+.nav-brand-text span{color:var(--gold);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center;}
+.nav-links a{color:rgba(253,246,240,0.6);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-wa{
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;text-decoration:none;
+  padding:10px 22px;border-radius:6px;
+  font-size:0.83rem;font-weight:700;
+  display:flex;align-items:center;gap:7px;
+  transition:all 0.3s;
+}
+.nav-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,0.4);}
+
+/* MOBILE MENU */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+.hamburger span{width:24px;height:2px;background:var(--cream);transition:all 0.3s;display:block;}
+.mobile-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;z-index:99;
+  background:rgba(26,0,0,0.98);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(139,0,0,0.4);
+  padding:1.5rem 2rem;
+}
+.mobile-menu.open{display:block;}
+.mobile-menu a{display:block;padding:0.7rem 0;color:var(--cream);text-decoration:none;font-size:1rem;border-bottom:1px solid rgba(139,0,0,0.2);}
+.mobile-menu a:last-child{border:none;}
+
+/* ── HERO ────────────────────────────────────────── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:0 3.5rem;
+}
+.hero-slides{position:absolute;inset:0;z-index:0;}
+.hero-slide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.8s ease;
+}
+.hero-slide.active{opacity:1;}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right, rgba(26,0,0,0.92) 40%, rgba(26,0,0,0.35) 100%),
+             linear-gradient(to top, rgba(26,0,0,0.7) 0%, transparent 50%);
+}
+.hero-dots{
+  position:absolute;bottom:5.5rem;left:3.5rem;z-index:3;
+  display:flex;gap:8px;
+}
+.hero-dot{
+  width:26px;height:3px;border-radius:2px;
+  background:rgba(255,255,255,0.2);cursor:pointer;
+  transition:all 0.3s;
+}
+.hero-dot.active{background:var(--gold);width:40px;}
+
+.hero-content{
+  max-width:620px;position:relative;z-index:3;
+  animation:heroIn 1.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(212,168,71,0.35);
+  background:rgba(212,168,71,0.08);
+  color:var(--gold);padding:6px 16px;border-radius:4px;
+  font-size:0.7rem;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:1.8rem;
+  animation:heroIn 1.2s 0.15s both;
+}
+.tag-bar{width:20px;height:1px;background:var(--gold);}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,5.5vw,5.5rem);
+  font-weight:900;line-height:1.0;
+  letter-spacing:-2px;
+  animation:heroIn 1.2s 0.25s both;
+}
+.hero h1 .hl{color:var(--gold);}
+.hero h1 .outline{
+  -webkit-text-stroke:1.5px rgba(212,168,71,0.5);
+  color:transparent;
+}
+.hero-sub{
+  font-size:1rem;line-height:1.85;
+  color:rgba(253,246,240,0.68);
+  max-width:490px;margin:1.6rem 0 2.4rem;
+  animation:heroIn 1.2s 0.38s both;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:heroIn 1.2s 0.5s both;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:7px;
+  font-weight:600;font-size:0.9rem;text-decoration:none;
+  transition:all 0.3s;letter-spacing:0.3px;
+  font-family:'Hind Siliguri',sans-serif;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--crimson),var(--rose));
+  color:#fff;
+  border:1px solid rgba(212,168,71,0.3);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(139,0,0,0.6);}
+.btn-ghost{
+  background:rgba(212,168,71,0.1);
+  border:1.5px solid rgba(212,168,71,0.4);
+  color:var(--gold);
+}
+.btn-ghost:hover{background:rgba(212,168,71,0.2);transform:translateY(-3px);}
+
+.hero-stats{
+  position:absolute;bottom:3rem;left:3.5rem;right:3.5rem;
+  display:flex;gap:2rem;z-index:3;flex-wrap:wrap;
+  animation:heroIn 1.2s 0.65s both;
+}
+.stat-item{
+  border-left:2px solid rgba(212,168,71,0.4);
+  padding:0.6rem 1.1rem;border-radius:0 8px 8px 0;
+  background:rgba(26,0,0,0.35);backdrop-filter:blur(8px);
+}
+.stat-val{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);}
+.stat-lbl{font-size:0.68rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px;}
+
+.scroll-hint{
+  position:absolute;right:3.5rem;bottom:3.5rem;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(253,246,240,0.25);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,rgba(212,168,71,0.5),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(0.5);opacity:0.3}}
+
+/* ── SECTIONS ────────────────────────────────────── */
+.section{padding:7rem 3.5rem;max-width:1280px;margin:0 auto;}
+.sep{border-top:1px solid rgba(139,0,0,0.15);}
+
+.sec-eyebrow{
+  font-size:0.68rem;font-weight:600;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:0.8rem;
+}
+.sec-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.9rem,4vw,3.2rem);font-weight:900;
+  letter-spacing:-1px;line-height:1.1;margin-bottom:0.8rem;
+}
+.sec-title em{color:var(--gold);font-style:normal;}
+.sec-sub{font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:500px;margin-bottom:3.2rem;}
+
+/* ── PACKAGES ────────────────────────────────────── */
+#packages{background:rgba(45,5,5,0.5);}
+.filter-bar{
+  display:flex;gap:0.7rem;flex-wrap:wrap;margin-bottom:2.5rem;
+}
+.filter-btn{
+  padding:8px 20px;border-radius:30px;cursor:pointer;
+  background:rgba(139,0,0,0.12);
+  border:1px solid rgba(139,0,0,0.3);
+  color:rgba(253,246,240,0.55);
+  font-size:0.82rem;font-weight:500;
+  transition:all 0.25s;font-family:'Hind Siliguri',sans-serif;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:rgba(139,0,0,0.5);
+  border-color:var(--rose);
+  color:var(--cream);
+}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.pkg-card{
+  border-radius:14px;overflow:hidden;
+  background:rgba(45,5,5,0.7);
+  border:1px solid rgba(139,0,0,0.2);
+  transition:all 0.4s cubic-bezier(0.22,1,0.36,1);
+  position:relative;
+}
+.pkg-card:hover{
+  transform:translateY(-10px);
+  border-color:rgba(212,168,71,0.4);
+  box-shadow:0 30px 60px rgba(0,0,0,0.6),0 0 0 1px rgba(212,168,71,0.1);
+}
+.pkg-img{
+  height:200px;position:relative;overflow:hidden;
+}
+.pkg-img img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform 0.6s ease;
+}
+.pkg-card:hover .pkg-img img{transform:scale(1.08);}
+.pkg-img::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(26,0,0,0.1) 0%,rgba(26,0,0,0.8) 100%);
+}
+.pkg-badge{
+  position:absolute;top:12px;left:12px;z-index:2;
+  padding:4px 12px;border-radius:20px;
+  font-size:0.63rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+}
+.badge-hot{background:rgba(139,0,0,0.3);border:1px solid rgba(178,34,34,0.6);color:#ff8080;}
+.badge-new{background:rgba(212,168,71,0.2);border:1px solid rgba(212,168,71,0.5);color:var(--gold);}
+.badge-popular{background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.4);color:#25d366;}
+.pkg-body{padding:1.5rem;}
+.pkg-dest{font-size:0.63rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.pkg-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:0.4rem;line-height:1.3;}
+.pkg-desc{font-size:0.83rem;color:rgba(253,246,240,0.5);line-height:1.75;margin-bottom:1.2rem;}
+.pkg-features{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.pkg-feat{
+  font-size:0.66rem;color:rgba(253,246,240,0.5);
+  background:rgba(253,246,240,0.04);
+  border:1px solid rgba(253,246,240,0.08);
+  padding:3px 10px;border-radius:20px;
+}
+.pkg-meta{display:flex;align-items:center;justify-content:space-between;}
+.pkg-price .from{font-size:0.65rem;color:var(--muted);display:block;margin-bottom:1px;}
+.pkg-price .amount{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--warm);}
+.pkg-price .per{font-size:0.7rem;color:var(--muted);}
+.pkg-btn{
+  padding:9px 18px;border-radius:6px;
+  background:rgba(139,0,0,0.2);
+  border:1px solid rgba(139,0,0,0.5);
+  color:#ff9090;font-size:0.8rem;font-weight:600;
+  text-decoration:none;transition:all 0.2s;cursor:pointer;
+}
+.pkg-btn:hover{background:rgba(139,0,0,0.5);border-color:var(--rose);color:#fff;}
+
+/* Not included items */
+.pkg-exclude{
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+  margin-top:0.8rem;padding-top:0.8rem;
+  border-top:1px solid rgba(139,0,0,0.2);
+}
+.pkg-excl-item{
+  font-size:0.62rem;color:rgba(253,246,240,0.33);
+}
+.pkg-excl-item::before{content:'✗ ';}
+
+/* ── WHY US ──────────────────────────────────────── */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(139,0,0,0.08);}
+.why-card{
+  background:var(--deep);padding:2.4rem 2rem;
+  transition:background 0.3s;position:relative;overflow:hidden;
+}
+.why-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--crimson),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.4s;
+}
+.why-card:hover{background:rgba(45,5,5,0.9);}
+.why-card:hover::after{transform:scaleX(1);}
+.why-icon{
+  width:50px;height:50px;border-radius:12px;margin-bottom:1.3rem;
+  background:rgba(139,0,0,0.15);border:1px solid rgba(139,0,0,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.why-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;}
+.why-text{font-size:0.85rem;color:var(--muted);line-height:1.75;}
+
+/* ── CONTACT ─────────────────────────────────────── */
+#contact{background:rgba(45,5,5,0.5);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:0.5rem;}
+.contact-info p{font-size:0.9rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;}
+.contact-detail{
+  display:flex;align-items:flex-start;gap:14px;margin-bottom:1.4rem;
+}
+.contact-icon{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  background:rgba(139,0,0,0.2);border:1px solid rgba(139,0,0,0.35);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.contact-label{font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.contact-val{font-size:0.9rem;color:var(--cream);line-height:1.6;}
+.book-form{
+  background:rgba(45,5,5,0.6);
+  border:1px solid rgba(139,0,0,0.25);
+  border-radius:14px;padding:2.4rem;
+}
+.book-form h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:0.3rem;}
+.book-form p{font-size:0.83rem;color:var(--muted);margin-bottom:1.8rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{margin-bottom:1rem;}
+.form-label{font-size:0.68rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:7px;display:block;}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:rgba(26,0,0,0.6);
+  border:1px solid rgba(139,0,0,0.25);
+  border-radius:8px;padding:11px 13px;
+  color:var(--cream);font-family:'Hind Siliguri',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.2s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(212,168,71,0.5);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(253,246,240,0.2);}
+.form-select{appearance:none;cursor:pointer;}
+.form-select option{background:#2d0505;color:var(--cream);}
+.form-textarea{resize:vertical;min-height:90px;}
+.form-btn{
+  width:100%;padding:13px;border-radius:8px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--crimson),var(--rose));
+  color:#fff;font-family:'Hind Siliguri',sans-serif;font-weight:700;
+  font-size:0.93rem;letter-spacing:0.5px;
+  transition:all 0.3s;margin-top:0.4rem;
+  border:1px solid rgba(212,168,71,0.25);
+}
+.form-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(139,0,0,0.5);}
+
+/* ── CTA BAND ────────────────────────────────────── */
+.cta-band{
+  background:linear-gradient(135deg,rgba(139,0,0,0.25),rgba(45,5,5,0.1));
+  border-top:1px solid rgba(139,0,0,0.2);
+  border-bottom:1px solid rgba(139,0,0,0.2);
+  padding:5.5rem 3.5rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(139,0,0,0.15) 0%,transparent 65%);
+}
+.cta-inner{position:relative;max-width:600px;margin:0 auto;}
+.cta-band h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);font-weight:900;
+  letter-spacing:-1px;line-height:1.1;margin-bottom:1rem;
+}
+.cta-band h2 em{color:var(--gold);font-style:normal;}
+.cta-band p{font-size:0.95rem;color:var(--muted);line-height:1.8;margin-bottom:2.3rem;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer{
+  background:#0d0000;
+  border-top:1px solid rgba(139,0,0,0.2);
+  padding:4rem 3.5rem 2rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;
+  padding-bottom:2.8rem;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  margin-bottom:1.8rem;
+}
+.f-brand .f-logo{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:0.8rem;
+}
+.f-brand .f-logo img{
+  width:48px;height:48px;border-radius:50%;
+  object-fit:cover;border:2px solid rgba(212,168,71,0.4);
+}
+.f-brand .f-logo-text{
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--cream);
+}
+.f-brand .f-logo-text span{color:var(--gold);}
+.f-brand p{font-size:0.85rem;color:rgba(253,246,240,0.33);line-height:1.75;max-width:270px;}
+.f-social{display:flex;gap:9px;margin-top:1.3rem;}
+.f-soc-btn{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(45,5,5,0.8);border:1px solid rgba(139,0,0,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;text-decoration:none;
+  transition:all 0.2s;
+}
+.f-soc-btn:hover{border-color:rgba(212,168,71,0.4);background:rgba(139,0,0,0.3);}
+.f-col h4{font-size:0.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;}
+.f-col ul{list-style:none;}
+.f-col ul li{margin-bottom:0.65rem;}
+.f-col ul li a,.f-col ul li{font-size:0.85rem;color:rgba(253,246,240,0.35);text-decoration:none;transition:color 0.2s;}
+.f-col ul li a:hover{color:var(--gold);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.f-copy{font-size:0.75rem;color:rgba(253,246,240,0.18);}
+.f-credit{
+  font-size:0.75rem;color:rgba(212,168,71,0.4);text-decoration:none;
+  display:flex;align-items:center;gap:5px;transition:color 0.2s;
+}
+.f-credit:hover{color:var(--gold);}
+
+/* ── REVEAL ──────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}
+
+/* ── WHATSAPP FLOAT ──────────────────────────────── */
+.wa-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:200;
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;text-decoration:none;
+  box-shadow:0 6px 24px rgba(37,211,102,0.5);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:1024px){
+  .pkg-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-wrap{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 1.4rem;}
+  .nav-links,.nav-wa{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:0 1.4rem;}
+  .hero-stats{flex-wrap:wrap;gap:1rem;bottom:2rem;left:1.4rem;right:1.4rem;}
+  .hero-dots{left:1.4rem;}
+  .section{padding:4.5rem 1.4rem;}
+  .pkg-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .cta-band{padding:4rem 1.4rem;}
+  .footer-top{grid-template-columns:1fr;}
+  footer{padding:3rem 1.4rem 1.5rem;}
+  .form-row{grid-template-columns:1fr;}
+  .scroll-hint{display:none;}
+}
+@media(max-width:480px){
+  .why-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:2.6rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/8801911402612" target="_blank" class="wa-float" title="WhatsApp এ যোগাযোগ করুন">💬</a>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">
+    <img src="logo.jpg" alt="Tour of Gazipur Logo">
+    <div class="nav-brand-text">Tour of <span>Gazipur</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#packages">প্যাকেজসমূহ</a></li>
+    <li><a href="#about">আমাদের কথা</a></li>
+    <li><a href="#contact">যোগাযোগ</a></li>
+  </ul>
+  <a href="https://wa.me/8801911402612" target="_blank" class="nav-wa">💬 WhatsApp বুকিং</a>
+  <div class="hamburger" onclick="toggleMenu()" id="hamBtn">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#packages" onclick="closeMenu()">📦 প্যাকেজসমূহ</a>
+  <a href="#about" onclick="closeMenu()">🏆 আমাদের কথা</a>
+  <a href="#contact" onclick="closeMenu()">📞 যোগাযোগ</a>
+  <a href="https://wa.me/8801911402612" target="_blank">💬 WhatsApp বুকিং</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('cox1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('bd1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('sy1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('rm1.jpg')"></div>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag"><span class="tag-bar"></span>গাজীপুর থেকে সারা বাংলাদেশ</div>
+    <h1>
+      স্বপ্নের<br>
+      <span class="hl">ভ্রমণ শুরু</span><br>
+      <span class="outline">হোক আজই</span>
+    </h1>
+    <p class="hero-sub">কক্সবাজার থেকে সুন্দরবন, সিলেট থেকে বান্দরবান — Tour of Gazipur-এর সাথে বাংলাদেশের প্রতিটি কোণ আবিষ্কার করুন সাশ্রয়ী মূল্যে।</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn btn-primary">🗺️ প্যাকেজ দেখুন</a>
+      <a href="https://wa.me/8801911402612" target="_blank" class="btn btn-ghost">💬 WhatsApp করুন</a>
+    </div>
+  </div>
+
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+    <div class="hero-dot" onclick="goSlide(3)"></div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-val">৮+</div>
+      <div class="stat-lbl">ট্যুর প্যাকেজ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">৯৯৯৳</div>
+      <div class="stat-lbl">থেকে শুরু</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">২৪/৭</div>
+      <div class="stat-lbl">কাস্টমার সাপোর্ট</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</div>
+
+<!-- PACKAGES -->
+<div id="packages" style="padding:0 0 1px;">
+<div class="section">
+  <div class="sec-eyebrow reveal">আমাদের ট্যুর প্যাকেজ</div>
+  <h2 class="sec-title reveal">বাজেটের মধ্যে <em>সেরা</em> ভ্রমণ</h2>
+  <p class="sec-sub reveal">কাপল, ফ্যামিলি, সিঙ্গেল — সবার জন্য আলাদা প্যাকেজ। গাজীপুর থেকে ছেড়ে যায়।</p>
+
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterPkg('all',this)">সব প্যাকেজ</button>
+    <button class="filter-btn" onclick="filterPkg('beach',this)">🏖️ সমুদ্র</button>
+    <button class="filter-btn" onclick="filterPkg('hill',this)">⛰️ পাহাড়</button>
+    <button class="filter-btn" onclick="filterPkg('forest',this)">🌿 প্রকৃতি</button>
+  </div>
+
+  <div class="pkg-grid" id="pkgGrid">
+
+    <!-- কক্সবাজার ৩ রাত ২ দিন -->
+    <div class="pkg-card reveal" data-cat="beach">
+      <div class="pkg-img">
+        <img src="cox1.jpg" alt="কক্সবাজার ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-hot">🔥 Most Popular</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Cox's Bazar</div>
+        <div class="pkg-name">কক্সবাজার ট্যুর (৩ রাত ২ দিন)</div>
+        <div class="pkg-desc">হিমছড়ি, ইনানী, সুগন্ধা, লাবণী, সায়মন বিচ, বার্মিজ মার্কেট ও ফিশ ওয়ার্ল্ড সহ সম্পূর্ণ প্যাকেজ।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 রিজার্ভ বাস (আপ-ডাউন)</span>
+          <span class="pkg-feat">🏨 হোটেল রুম</span>
+          <span class="pkg-feat">🍽️ ৫ বেলা খাবার</span>
+          <span class="pkg-feat">👤 অভিজ্ঞ গাইড</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ২,৫৯৯</span>
+            <span class="per">/ কাপল ৬,৯৯৯৳</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=কক্সবাজার ৩ রাত ২ দিন প্যাকেজ বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">লোকাল ট্রান্সপোর্ট</span>
+          <span class="pkg-excl-item">টিকেট</span>
+          <span class="pkg-excl-item">ইনানী-হিমছড়ি গাড়ি (~৪০০৳)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- কক্সবাজার ডে ট্যুর -->
+    <div class="pkg-card reveal reveal-d1" data-cat="beach">
+      <div class="pkg-img">
+        <img src="coxd1.jpg" alt="কক্সবাজার ডে ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-new">⚡ Day Tour</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Cox's Bazar</div>
+        <div class="pkg-name">কক্সবাজার ডে ট্যুর (২ রাত ১ দিন)</div>
+        <div class="pkg-desc">হিমছড়ি, ইনানী বিচ, সুগন্ধা, লাবণী, সায়মন বিচ, ঝাউবন ও বার্মিজ মার্কেট।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 রিজার্ভ বাস</span>
+          <span class="pkg-feat">🍽️ ২ বেলা খাবার</span>
+          <span class="pkg-feat">👤 গাইড</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ১,৪৯৯</span>
+            <span class="per">/ person</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=কক্সবাজার ডে ট্যুর বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">হোটেল</span>
+          <span class="pkg-excl-item">লোকাল ট্রান্সপোর্ট</span>
+          <span class="pkg-excl-item">টিকেট</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- শ্রীমঙ্গল -->
+    <div class="pkg-card reveal reveal-d2" data-cat="forest">
+      <div class="pkg-img">
+        <img src="sr1.jpg" alt="শ্রীমঙ্গল ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-popular">🍃 Nature</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Sreemangal</div>
+        <div class="pkg-name">শ্রীমঙ্গল ডে ট্যুর (২ রাত ১ দিন)</div>
+        <div class="pkg-desc">চায়ের রাজধানী — নূরজাহান টি স্টেট, মাধবপুর লেক, লাউয়াছড়া জাতীয় উদ্যান, রাবার বাগান।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 নন-এসি বাস</span>
+          <span class="pkg-feat">🍽️ সকাল + দুপুর খাবার</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ৯৯৯</span>
+            <span class="per">/ person</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=শ্রীমঙ্গল ট্যুর বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">গাইড চার্জ</span>
+          <span class="pkg-excl-item">টিকেট</span>
+          <span class="pkg-excl-item">লোকাল ট্রান্সপোর্ট</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- সিলেট -->
+    <div class="pkg-card reveal" data-cat="forest">
+      <div class="pkg-img">
+        <img src="sy1.jpg" alt="সিলেট ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-new">🌄 Sylhet</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Sylhet</div>
+        <div class="pkg-name">সিলেট ডে ট্যুর (২ রাত ১ দিন)</div>
+        <div class="pkg-desc">শাহজালাল (রহ:) মাজার, ভোলাগঞ্জ সাদা পাথর, জাফলং ও চা বাগান — সিলেটের সেরা স্পট।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 নন-এসি বাস</span>
+          <span class="pkg-feat">🍽️ ২ বেলা খাবার</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ১,১৯৯</span>
+            <span class="per">/ person (~৩০০৳ লোকাল আলাদা)</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=সিলেট ট্যুর বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">নৌকা ও সিএনজি ভাড়া</span>
+          <span class="pkg-excl-item">টিকেট</span>
+          <span class="pkg-excl-item">রাতের খাবার</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- রাঙ্গামাটি -->
+    <div class="pkg-card reveal reveal-d1" data-cat="hill">
+      <div class="pkg-img">
+        <img src="rm1.jpg" alt="রাঙ্গামাটি ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-hot">🌿 Rangamati</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Rangamati</div>
+        <div class="pkg-name">রাঙ্গামাটি ডে ট্যুর (২ রাত ১ দিন)</div>
+        <div class="pkg-desc">ঝুলন্ত ব্রিজ, শুভলং ঝর্ণা, কাপ্তাই লেক, পলওয়েল পার্ক, বৌদ্ধ মন্দির ও আদিবাসী গ্রাম।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 নন-এসি বাস</span>
+          <span class="pkg-feat">🍽️ ২ বেলা খাবার</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ৯৯৯</span>
+            <span class="per">/ person (~৫০০৳ আলাদা)</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=রাঙ্গামাটি ট্যুর বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">বোট/ট্রলার ভাড়া</span>
+          <span class="pkg-excl-item">টিকেট</span>
+          <span class="pkg-excl-item">সার্ভিস চার্জ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- বান্দরবন -->
+    <div class="pkg-card reveal reveal-d2" data-cat="hill">
+      <div class="pkg-img">
+        <img src="bd1.jpg" alt="বান্দরবন ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-popular">⛰️ Bandarban</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Bandarban</div>
+        <div class="pkg-name">বান্দরবন ট্যুর</div>
+        <div class="pkg-desc">নীলগিরি, নীলাচল, ডাবল হ্যান্ড ভিউ, টাইটানিক ভিউ ও শৈলাপ্রপাত ঝর্ণা।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 রিজার্ভ বাস</span>
+          <span class="pkg-feat">🍽️ ২ বেলা খাবার</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ১,৭৯৯</span>
+            <span class="per">/ person (~৫০০৳ আলাদা)</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=বান্দরবন ট্যুর বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">চাঁদের গাড়ি ভাড়া</span>
+          <span class="pkg-excl-item">টিকেট</span>
+          <span class="pkg-excl-item">পার্কিং ফি</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- সীতাকুণ্ড -->
+    <div class="pkg-card reveal" data-cat="hill">
+      <div class="pkg-img">
+        <img src="st1.jpg" alt="সীতাকুণ্ড ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-new">🌊 Sitakunda</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Sitakunda, Chittagong</div>
+        <div class="pkg-name">সীতাকুণ্ড ডে ট্যুর</div>
+        <div class="pkg-desc">চন্দ্রনাথ পাহাড়, মহামায়া লেক ও গুলিয়াখালী সি বিচ — তিনটি অসাধারণ স্পট এক দিনে।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 রিজার্ভ বাস</span>
+          <span class="pkg-feat">🍽️ ২ বেলা খাবার</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ৯৯৯</span>
+            <span class="per">/ person (~৩০০৳ আলাদা)</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=সীতাকুণ্ড ট্যুর বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">লোকাল সিএনজি</span>
+          <span class="pkg-excl-item">টিকেট</span>
+          <span class="pkg-excl-item">গাইড চার্জ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- সুন্দরবন -->
+    <div class="pkg-card reveal reveal-d1" data-cat="forest">
+      <div class="pkg-img">
+        <img src="sb1.jpg" alt="সুন্দরবন ট্যুর" loading="lazy">
+        <div class="pkg-badge badge-popular">🐅 Sundarbans</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Sundarban, Bagerhat</div>
+        <div class="pkg-name">সুন্দরবন ডে ট্যুর (২ রাত ১ দিন)</div>
+        <div class="pkg-desc">পদ্মা সেতু, মোংলা, করমজল সুন্দরবন ও ষাট গম্বুজ মসজিদ সহ বিশ্বের বৃহত্তম ম্যানগ্রোভ বনে অ্যাডভেঞ্চার।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 রিজার্ভ বাস</span>
+          <span class="pkg-feat">🍽️ ২ বেলা খাবার</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">জনপ্রতি মাত্র</span>
+            <span class="amount">৳ ১,২৯৯</span>
+            <span class="per">/ person (~৪০০৳ আলাদা)</span>
+          </div>
+          <a href="https://wa.me/8801911402612?text=সুন্দরবন ট্যুর বুকিং করতে চাই" target="_blank" class="pkg-btn">বুক করুন →</a>
+        </div>
+        <div class="pkg-exclude">
+          <span class="pkg-excl-item">বোট ভাড়া</span>
+          <span class="pkg-excl-item">টিকেট</span>
+          <span class="pkg-excl-item">গাইড চার্জ</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p style="font-size:0.8rem;color:rgba(253,246,240,0.3);margin-top:1.5rem;text-align:center;">
+    ✔️ সব প্যাকেজেই কাপল, ফ্যামিলি, সিঙ্গেল — সবাই যেতে পারবে &nbsp;|&nbsp; ✔️ গ্রুপ ডিসকাউন্ট পাওয়া যায়
+  </p>
+</div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div id="about" style="padding:0 0 1px;">
+<div class="section sep">
+  <div class="sec-eyebrow reveal">কেন আমাদের বেছে নেবেন</div>
+  <h2 class="sec-title reveal">আমরা কেন <em>আলাদা?</em></h2>
+  <p class="sec-sub reveal">হাজারো ট্রাভেলারের বিশ্বাসের কারণ।</p>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-icon">🚌</div>
+      <div class="why-title">রিজার্ভ বাস সার্ভিস</div>
+      <div class="why-text">গাজীপুর–ঢাকা থেকে সরাসরি ডেস্টিনেশনে যাওয়া আসার সম্পূর্ণ রিজার্ভ বাস ব্যবস্থা।</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">সাশ্রয়ী মূল্য</div>
+      <div class="why-text">মাত্র ৯৯৯৳ থেকে শুরু — বাজারের সবচেয়ে কম খরচে সেরা ট্যুর প্যাকেজ।</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🍽️</div>
+      <div class="why-title">খাবার অন্তর্ভুক্ত</div>
+      <div class="why-text">প্রতিটি প্যাকেজে সকাল ও দুপুরের খাবার ইনক্লুডেড। সামুদ্রিক মাছ, মুরগি ও বাংলা খাবার।</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📞</div>
+      <div class="why-title">২৪/৭ সাপোর্ট</div>
+      <div class="why-text">ট্যুরের আগে ও ট্যুরের সময় যেকোনো সমস্যায় WhatsApp ও ফোনে সর্বদা পাশে আছি।</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-inner reveal">
+    <div class="sec-eyebrow" style="justify-content:center;">এখনই সিদ্ধান্ত নিন</div>
+    <h2>আজই <em>বুকিং</em> দিন,<br>সিট সীমিত!</h2>
+    <p>প্রতিটি ট্যুরে সিট সংখ্যা নির্দিষ্ট। দেরি না করে এখনই WhatsApp করুন অথবা ফোনে যোগাযোগ করুন।</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/8801911402612" target="_blank" class="btn btn-primary">💬 WhatsApp বুকিং</a>
+      <a href="tel:+8801911402612" class="btn btn-ghost">📞 01911-402612</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" style="padding:0 0 1px;">
+<div class="section">
+  <div class="sec-eyebrow reveal">আমাদের সাথে যোগাযোগ করুন</div>
+  <h2 class="sec-title reveal">সরাসরি <em>কথা বলুন</em></h2>
+
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <h3>Tour of Gazipur</h3>
+      <p>বুকিং, প্যাকেজ কাস্টমাইজেশন বা যেকোনো প্রশ্নের জন্য সরাসরি যোগাযোগ করুন।</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">হেড অফিস</div>
+          <div class="contact-val">বিসমিল্লাহ প্লাজার ৩য় তলা, তুলা পট্টি<br>মসজিদ রোড, জয়দেবপুর বাজার, গাজীপুর</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">শাখা অফিস</div>
+          <div class="contact-val">শাওন ইলেকট্রনিক্স এন্ড ফার্নিচার<br>রওশন সড়ক চান্দনা বউ বাজার, চৌরাস্তা, গাজীপুর</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">হটলাইন নম্বর</div>
+          <div class="contact-val">
+            <a href="tel:+8801911402612" style="color:var(--cream);text-decoration:none;">01911-402612</a><br>
+            <a href="tel:+8801989111182" style="color:var(--cream);text-decoration:none;">01989-111182</a><br>
+            <a href="tel:+8801799270038" style="color:var(--cream);text-decoration:none;">01799-270038</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">শাখা অফিস ফোন</div>
+          <div class="contact-val"><a href="tel:+8801641160999" style="color:var(--cream);text-decoration:none;">01641-160999</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-form reveal reveal-d1">
+      <h3>বুকিং করুন</h3>
+      <p>নিচের ফর্ম পূরণ করুন — আমরা শীঘ্রই WhatsApp বা ফোনে যোগাযোগ করব।</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">আপনার নাম</label>
+          <input class="form-input" type="text" id="fName" placeholder="নাম লিখুন">
+        </div>
+        <div class="form-group">
+          <label class="form-label">মোবাইল নম্বর</label>
+          <input class="form-input" type="tel" id="fPhone" placeholder="01XXXXXXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ট্যুর প্যাকেজ</label>
+        <select class="form-select" id="fTour">
+          <option value="">-- প্যাকেজ বেছে নিন --</option>
+          <option>কক্সবাজার ট্যুর (৩ রাত ২ দিন) — ২,৫৯৯৳</option>
+          <option>কক্সবাজার ডে ট্যুর — ১,৪৯৯৳</option>
+          <option>শ্রীমঙ্গল ডে ট্যুর — ৯৯৯৳</option>
+          <option>সিলেট ডে ট্যুর — ১,১৯৯৳</option>
+          <option>রাঙ্গামাটি ডে ট্যুর — ৯৯৯৳</option>
+          <option>বান্দরবন ট্যুর — ১,৭৯৯৳</option>
+          <option>সীতাকুণ্ড ডে ট্যুর — ৯৯৯৳</option>
+          <option>সুন্দরবন ডে ট্যুর — ১,২৯৯৳</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">যাত্রী সংখ্যা</label>
+          <input class="form-input" type="number" id="fPax" placeholder="কতজন?" min="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">পছন্দের তারিখ</label>
+          <input class="form-input" type="date" id="fDate">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">বার্তা (ঐচ্ছিক)</label>
+        <textarea class="form-textarea" id="fMsg" placeholder="কোনো বিশেষ চাহিদা থাকলে লিখুন..."></textarea>
+      </div>
+      <button class="form-btn" onclick="submitBooking()">📨 বুকিং রিকোয়েস্ট পাঠান</button>
+      <p id="fMsg2" style="font-size:0.82rem;margin-top:0.7rem;color:var(--gold);text-align:center;"></p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <div class="f-logo">
+        <img src="logo.jpg" alt="Tour of Gazipur">
+        <div class="f-logo-text">Tour of <span>Gazipur</span></div>
+      </div>
+      <p>গাজীপুর থেকে বাংলাদেশের প্রতিটি কোণে — সাশ্রয়ী মূল্যে স্বপ্নের ভ্রমণ। কাপল, ফ্যামিলি, সিঙ্গেল সবার জন্য।</p>
+      <div class="f-social">
+        <a href="https://wa.me/8801911402612" target="_blank" class="f-soc-btn" title="WhatsApp">💬</a>
+        <a href="tel:+8801911402612" class="f-soc-btn" title="Phone">📞</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>আমাদের প্যাকেজ</h4>
+      <ul>
+        <li><a href="#packages">কক্সবাজার ট্যুর</a></li>
+        <li><a href="#packages">শ্রীমঙ্গল ট্যুর</a></li>
+        <li><a href="#packages">সিলেট ট্যুর</a></li>
+        <li><a href="#packages">রাঙ্গামাটি ট্যুর</a></li>
+        <li><a href="#packages">বান্দরবন ট্যুর</a></li>
+        <li><a href="#packages">সুন্দরবন ট্যুর</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>যোগাযোগ</h4>
+      <ul>
+        <li>📍 জয়দেবপুর বাজার, গাজীপুর</li>
+        <li>📞 01911-402612</li>
+        <li>📞 01989-111182</li>
+        <li>📞 01799-270038</li>
+        <li>📞 শাখা: 01641-160999</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 Tour of Gazipur. সর্বস্বত্ব সংরক্ষিত।</div>
+    <a href="https://www.theanayet.top" target="_blank" class="f-credit">
+      ⚡ Designed by <strong>The-Anayet</strong>
+    </a>
+  </div>
+</footer>
+
+<script>
+// ── NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+});
+
+// ── MOBILE MENU
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── HERO SLIDESHOW
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+
+function goSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+setInterval(() => {
+  goSlide((currentSlide + 1) % slides.length);
+}, 4500);
+
+// ── REVEAL ON SCROLL
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── FILTER
+function filterPkg(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pkg-card').forEach(c => {
+    if (cat === 'all' || c.dataset.cat === cat) {
+      c.style.display = '';
+    } else {
+      c.style.display = 'none';
+    }
+  });
+}
+
+// ── FORM SUBMIT
+function submitBooking() {
+  const name  = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const tour  = document.getElementById('fTour').value;
+  const pax   = document.getElementById('fPax').value;
+  const date  = document.getElementById('fDate').value;
+  const msg   = document.getElementById('fMsg').value.trim();
+  const fb    = document.getElementById('fMsg2');
+
+  if (!name || !phone || !tour) {
+    fb.style.color = '#ff8080';
+    fb.textContent = '❗ নাম, মোবাইল ও প্যাকেজ অবশ্যই দিন।';
+    return;
+  }
+
+  const waMsg = `🗺️ ট্যুর বুকিং রিকোয়েস্ট\n\nনাম: ${name}\nমোবাইল: ${phone}\nপ্যাকেজ: ${tour}\nযাত্রী সংখ্যা: ${pax || 'উল্লেখ করা হয়নি'}\nতারিখ: ${date || 'উল্লেখ করা হয়নি'}\nবার্তা: ${msg || 'নেই'}`;
+  window.open(`https://wa.me/8801911402612?text=${encodeURIComponent(waMsg)}`, '_blank');
+
+  fb.style.color = '#a8e6b0';
+  fb.textContent = '✅ WhatsApp খুলছে... সেখানে সেন্ড করুন।';
+
+  document.getElementById('fName').value = '';
+  document.getElementById('fPhone').value = '';
+  document.getElementById('fTour').value = '';
+  document.getElementById('fPax').value = '';
+  document.getElementById('fDate').value = '';
+  document.getElementById('fMsg').value = '';
+}
+</script>
+</body>
+</html>
